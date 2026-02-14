@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>学生表单</title>
+    <style>
+        .form-group { margin-bottom: 10px; }
+        label { display: inline-block; width: 80px; }
+        input[type="text"], input[type="email"], input[type="number"] { width: 200px; }
+    </style>
+</head>
+<body>
+<h1 th:if="${student.id == null}">新增学生</h1>
+<h1 th:if="${student.id != null}">编辑学生</h1>
+
+<!-- 根据 student.id 动态生成 action -->
+<form th:action="${student.id == null} ? @{/students-page} : @{/students-page/update/{id}(id=${student.id})}"
+      th:object="${student}" method="post">
+
+    <!-- 注意：不需要再添加 id 隐藏字段，因为 URL 已包含，且 th:object 会自动绑定 -->
+
+    <div class="form-group">
+        <label>姓名：</label>
+        <input type="text" th:field="*{name}" required />
+    </div>
+    <div class="form-group">
+        <label>姓氏：</label>
+        <input type="text" th:field="*{surname}" required />
+    </div>
+    <div class="form-group">
+        <label>邮箱：</label>
+        <input type="email" th:field="*{email}" required />
+    </div>
+    <div class="form-group">
+        <label>年龄：</label>
+        <input type="number" th:field="*{age}" required />
+    </div>
+    <button type="submit">保存</button>
+    <a th:href="@{/students-page}">取消</a>
+</form>
+</body>
+</html>

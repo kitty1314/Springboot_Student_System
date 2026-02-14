@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>学生列表</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+<h1>学生列表</h1>
+<form th:action="@{/students-page/search}" method="get" style="margin-bottom:20px;">
+    <input type="text" name="keyword" placeholder="输入姓名或姓氏" th:value="${param.keyword}" />
+    <button type="submit">搜索</button>
+    <a th:href="@{/students-page}">重置</a>
+</form>
+<a th:href="@{/students-page/new}">➕ 新增学生</a>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>姓名</th>
+        <th>姓氏</th>
+        <th>邮箱</th>
+        <th>年龄</th>
+        <th>操作</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="student : ${students}">
+        <td th:text="${student.id}">1</td>
+        <td th:text="${student.name}">张三</td>
+        <td th:text="${student.surname}">李四</td>
+        <td th:text="${student.email}">test@example.com</td>
+        <td th:text="${student.age}">20</td>
+        <td>
+            <a th:href="@{/students-page/edit/{id}(id=${student.id})}">编辑</a>
+            <a th:href="@{/students-page/delete/{id}(id=${student.id})}"
+               onclick="return confirm('确定删除吗？')">删除</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+<a th:href="@{/home}">🏠 返回首页</a>
+</body>
+</html>
