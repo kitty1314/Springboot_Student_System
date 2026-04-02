@@ -3,6 +3,7 @@ package com.example.studentsystemapp.controller;
 import com.example.studentsystemapp.entity.Student;
 import com.example.studentsystemapp.repository.StudentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -25,6 +26,7 @@ public class StudentPageController {
 
     // 显示新增表单
     @GetMapping("/new")
+    @PreAuthorize("hasAnyRole('TEACHER', 'ADMIN')")
     public String newForm(Model model) {
         model.addAttribute("student", new Student());   // ② 属性名应为 "student"
         return "students/form";
@@ -32,6 +34,7 @@ public class StudentPageController {
 
     // 显示编辑表单
     @GetMapping("/edit/{id}")
+    @PreAuthorize("hasAnyRole('TEACHER', 'ADMIN')")
     public String editForm(@PathVariable Long id, Model model) {
         Student student = studentRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("无效学生ID: " + id));
@@ -41,6 +44,7 @@ public class StudentPageController {
 
     // 处理更新
     @PostMapping("/update/{id}")
+    @PreAuthorize("hasAnyRole('TEACHER', 'ADMIN')")
     public String update(@PathVariable Long id, @ModelAttribute Student student) {
         student.setId(id);
         studentRepository.save(student);
@@ -49,6 +53,7 @@ public class StudentPageController {
 
     // 处理新增提交（如果你还没有这个方法，需要加上）
     @PostMapping
+    @PreAuthorize("hasAnyRole('TEACHER', 'ADMIN')")
     public String save(@ModelAttribute Student student) {
         studentRepository.save(student);
         return "redirect:/students-page";
@@ -56,6 +61,7 @@ public class StudentPageController {
 
     // 处理删除（可选）
     @GetMapping("/delete/{id}")
+    @PreAuthorize("hasAnyRole('TEACHER', 'ADMIN')")
     public String delete(@PathVariable Long id) {
         studentRepository.deleteById(id);
         return "redirect:/students-page";

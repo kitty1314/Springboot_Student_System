@@ -17,8 +17,6 @@
 <form th:action="${student.id == null} ? @{/students-page} : @{/students-page/update/{id}(id=${student.id})}"
       th:object="${student}" method="post">
 
-    <!-- 注意：不需要再添加 id 隐藏字段，因为 URL 已包含，且 th:object 会自动绑定 -->
-
     <div class="form-group">
         <label>姓名：</label>
         <input type="text" th:field="*{name}" required />

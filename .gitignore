@@ -31,3 +31,16 @@ build/
 
 ### VS Code ###
 .vscode/
+
+## back up ##
+/backups/
+*.sql
+*.sql.gz
+
+## sql data ##
+.my.cnf
+.mylogin.cnf
+
+#
+.env
+

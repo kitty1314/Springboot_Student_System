@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title>学生列表</title>
@@ -11,6 +12,9 @@
 </head>
 <body>
 <h1>学生列表</h1>
+<div th:if="${errorMessage}" style="color:red; margin-bottom:10px;">
+    [[${errorMessage}]]
+</div>
 <form th:action="@{/students-page/search}" method="get" style="margin-bottom:20px;">
     <input type="text" name="keyword" placeholder="输入姓名或姓氏" th:value="${param.keyword}" />
     <button type="submit">搜索</button>

@@ -3,16 +3,22 @@ package com.example.studentsystemapp.entity;
 import jakarta.persistence.*;
 
 @Entity
+//声明这是一个实体类，让Spring把它和数据库关联起来。
 @Table (name = "students")
+//指定数据库表的名称
 public class Student {
 @Id
+//声明主键，主键唯一
 @GeneratedValue(strategy = GenerationType.IDENTITY)
+//主键的生成策略。
 private Long id;
 @Column(nullable = false,length = 100)
+// 控制字段
 private String name;
 @Column(nullable = false,length = 100)
 private String surname;
 @Column(nullable = false,unique = true)
+// unique = true 代表唯一键
 private String email;
 @Column(nullable = false)
 private Integer age;
