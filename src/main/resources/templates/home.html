@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html>
+<html xmlns:th="http://www.thymeleaf.org">
+<a th:href="@{/students-page(lang='en')}">English</a>
+<a th:href="@{/students-page(lang='zh')}">中文</a>
 <head>
     <meta charset="UTF-8">
-    <title>登录成功</title>
+    <title th:text="#{home.title}">登录成功</title>
 </head>
 <body>
-<h1>🎉 恭喜！登录成功！</h1>
+<h1 th:text="#{home.congrats}">🎉 恭喜！登录成功！</h1>
 <form th:action="@{/logout}" method="post">
-    <button type="submit">退出登录</button>
+    <button type="submit" th:text="#{home.logout}">退出登录</button>
 </form>
-    <a th:href="@{/students-page}">进入学生管理系统</a>
-
+<a th:href="@{/students-page}" th:text="#{home.enterSystem}">进入学生管理系统</a>
 </body>
 </html>

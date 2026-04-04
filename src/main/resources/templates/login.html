@@ -2,34 +2,35 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>登录</title>
+    <title th:text="#{login.title}">登录</title>
     <style>
         .error { color: red; }
     </style>
 </head>
 <body>
-<h1>登录</h1>
+<h1 th:text="#{login.title}">登录</h1>
 <form th:action="@{/login}" method="post">
     <div>
-        <label>用户名：</label>
+        <label th:text="#{login.username}">用户名：</label>
         <input type="text" name="username" required />
     </div>
     <div>
-        <label>密码：</label>
+        <label th:text="#{login.password}">密码：</label>
         <input type="password" name="password" required />
     </div>
-    <div th:if="${param.error}" class="error">
+    <div th:if="${param.error}" class="error" th:text="#{login.error}">
         用户名或密码错误
     </div>
-    <div th:if="${param.logout}" class="info">
+    <div th:if="${param.logout}" class="info" th:text="#{login.logout}">
         您已成功退出
     </div>
-    <div th:if="${param.registered}" class="info">
+    <div th:if="${param.registered}" class="info" th:text="#{login.registered}">
         注册成功，请登录
     </div>
-    <button type="submit">登录</button>
+    <button type="submit" th:text="#{login.submit}">登录</button>
 </form>
-<p>还没有账号？ <a th:href="@{/register}">立即注册</a></p>
-<a th:href="@{/}">返回首页</a>
+<p th:text="#{login.noAccount}">还没有账号？</p>
+<a th:href="@{/register}" th:text="#{login.register}">立即注册</a>
+<a th:href="@{/}" th:text="#{login.home}">返回首页</a>
 </body>
 </html>

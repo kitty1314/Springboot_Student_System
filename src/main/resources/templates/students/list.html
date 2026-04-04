@@ -3,7 +3,7 @@
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
-    <title>学生列表</title>
+    <title th:text="#{student.list}">学生列表</title>
     <style>
         table { border-collapse: collapse; width: 100%; }
         th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
@@ -11,25 +11,27 @@
     </style>
 </head>
 <body>
-<h1>学生列表</h1>
+<h1 th:text="#{student.list}">学生列表</h1>
 <div th:if="${errorMessage}" style="color:red; margin-bottom:10px;">
     [[${errorMessage}]]
 </div>
 <form th:action="@{/students-page/search}" method="get" style="margin-bottom:20px;">
-    <input type="text" name="keyword" placeholder="输入姓名或姓氏" th:value="${param.keyword}" />
-    <button type="submit">搜索</button>
-    <a th:href="@{/students-page}">重置</a>
+    <input type="text" name="keyword" th:placeholder="#{student.search.placeholder}" th:value="${param.keyword}" />
+    <button type="submit" th:text="#{student.search}">搜索</button>
+    <a th:href="@{/students-page}" th:text="#{student.reset}">重置</a>
 </form>
-<a th:href="@{/students-page/new}">➕ 新增学生</a>
+<div sec:authorize="hasAnyRole('TEACHER', 'ADMIN')">
+    <a th:href="@{/students-page/new}" th:text="#{student.add}">➕ 新增学生</a>
+</div>
 <table>
     <thead>
     <tr>
-        <th>ID</th>
-        <th>姓名</th>
-        <th>姓氏</th>
-        <th>邮箱</th>
-        <th>年龄</th>
-        <th>操作</th>
+        <th th:text="#{student.id}">ID</th>
+        <th th:text="#{student.name}">姓名</th>
+        <th th:text="#{student.surname}">姓氏</th>
+        <th th:text="#{student.email}">邮箱</th>
+        <th th:text="#{student.age}">年龄</th>
+        <th th:text="#{student.action}">操作</th>
     </tr>
     </thead>
     <tbody>
@@ -39,14 +41,18 @@
         <td th:text="${student.surname}">李四</td>
         <td th:text="${student.email}">test@example.com</td>
         <td th:text="${student.age}">20</td>
-        <td>
-            <a th:href="@{/students-page/edit/{id}(id=${student.id})}">编辑</a>
+        <td sec:authorize="hasAnyRole('TEACHER', 'ADMIN')">
+            <a th:href="@{/students-page/edit/{id}(id=${student.id})}" th:text="#{student.edit}">编辑</a>
             <a th:href="@{/students-page/delete/{id}(id=${student.id})}"
-               onclick="return confirm('确定删除吗？')">删除</a>
+               th:onclick="return confirm([[#{student.confirmDelete}]]);"
+               th:text="#{student.delete}">删除</a>
+        </td>
+        <td sec:authorize="!hasAnyRole('TEACHER', 'ADMIN')" th:text="#{student.no.permission}">
+            无操作权限
         </td>
     </tr>
     </tbody>
 </table>
-<a th:href="@{/home}">🏠 返回首页</a>
+<a th:href="@{/home}" th:text="#{student.backHome}">🏠 返回首页</a>
 </body>
 </html>
